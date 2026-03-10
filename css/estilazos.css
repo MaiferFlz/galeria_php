@@ -1,0 +1,382 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-primary: #1a365d;
+    --color-secondary: #4a7aab;
+    --color-background: #e8f0f8;
+    --color-white: #ffffff;
+    --transition-smooth: all 0.3s ease;
+}
+
+body {
+    font-family: 'Playfair Display', serif;
+    background-color: var(--color-background);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    background-color: var(--color-white);
+    padding: 30px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.titulo {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-primary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: relative;
+    animation: subtle-float 3s ease-in-out infinite alternate;
+}
+
+@keyframes subtle-float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+}
+
+.titulo::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 2px;
+    background-color: var(--color-secondary);
+    margin: 15px auto 0;
+}
+
+/* Sección de Fotos */
+.fotos {
+    flex-grow: 1;
+    padding: 20px 0;
+}
+
+.fotos .contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.thumb {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(26, 54, 93, 0.1);
+    transition: var(--transition-smooth);
+    perspective: 1000px;
+}
+
+.thumb:hover {
+    transform: scale(1.03) rotateX(5deg);
+    box-shadow: 0 15px 30px rgba(26, 54, 93, 0.2);
+}
+
+.thumb img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.thumb a {
+    display: block;
+    position: relative;
+}
+
+.thumb a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(transparent 60%, rgba(26, 54, 93, 0.4));
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.thumb:hover a::before {
+    opacity: 1;
+}
+
+/* Paginación */
+.paginacion {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    grid-column: 1 / -1;
+}
+
+.paginacion a {
+    font-family: 'Montserrat', sans-serif;
+    text-decoration: none;
+    color: var(--color-primary);
+    background-color: var(--color-white);
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(26, 54, 93, 0.1);
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.paginacion a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(26, 54, 93, 0.1), transparent);
+    transition: var(--transition-smooth);
+}
+
+.paginacion a:hover::before {
+    left: 100%;
+}
+
+.paginacion a:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(26, 54, 93, 0.2);
+}
+
+/* Formulario */
+.formulario {
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: var(--color-white);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(26, 54, 93, 0.1);
+}
+
+.formulario label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--color-primary);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.formulario input[type="text"],
+.formulario input[type="file"],
+.formulario textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid var(--color-secondary);
+    border-radius: 8px;
+    transition: var(--transition-smooth);
+}
+
+.formulario input[type="file"] {
+    border-style: dashed;
+}
+
+.formulario .submit {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.formulario .submit:hover {
+    background-color: var(--color-secondary);
+}
+
+/* Página de Foto Individual */
+.foto {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.foto img {
+    max-width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(26, 54, 93, 0.2);
+}
+
+.foto .texto {
+    margin: 20px 0;
+    color: var(--color-primary);
+    font-style: italic;
+}
+
+.regresar {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--color-primary);
+    padding: 10px 20px;
+    border: 2px solid var(--color-primary);
+    border-radius: 50px;
+    transition: var(--transition-smooth);
+}
+
+.regresar:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+/* Footer */
+footer {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    text-align: center;
+    padding: 20px 0;
+    margin-top: auto;
+}
+
+.footer {
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .fotos .contenedor {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+/* Estilos para el botón "Volver" */
+.bot {
+    font-family: 'Montserrat', sans-serif;
+    text-decoration: none;
+    color: var(--color-primary);
+    background-color: var(--color-white);
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(26, 54, 93, 0.1);
+    transition: var(--transition-smooth);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--color-primary);
+}
+
+.bot::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(26, 54, 93, 0.1), transparent);
+    transition: var(--transition-smooth);
+}
+
+.bot:hover::before {
+    left: 100%;
+}
+
+.bot:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(26, 54, 93, 0.2);
+}
+
+/* Estilos para los errores */
+.errores {
+    background-color: rgba(34, 139, 34, 0.8); /* Verde translúcido */
+    color: var(--color-white);
+    padding: 15px;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(26, 54, 93, 0.1);
+    margin-bottom: 20px;
+}
+
+.errores ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+/* Estilos para el botón "Subir foto" */
+.submit {
+    font-family: 'Montserrat', sans-serif;
+    text-decoration: none;
+    color: var(--color-white);
+    background-color: var(--color-primary);
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(26, 54, 93, 0.1);
+    transition: var(--transition-smooth);
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+}
+
+.submit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(26, 54, 93, 0.1), transparent);
+    transition: var(--transition-smooth);
+}
+
+.submit:hover {
+    background-color: var(--color-secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(26, 54, 93, 0.2);
+}
+.modo-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+}
+
+/* Estilos para modo nocturno */
+.modo-nocturno {
+    background-color: #121212;
+    color: #ffffff;
+}
+.modo-nocturno .contenedor {
+    background-color: #1e1e1e;
+}
+.modo-nocturno .thumb img {
+    filter: brightness(80%);
+}
+/* Estilos para el modo oscuro */
+.modo-oscuro {
+    background-color: #121212;
+    color: white;
+}
+
+/* Cambiar el color del sol a blanco en modo oscuro */
+.modo-oscuro #icono-modo {
+    color: white;
+}
